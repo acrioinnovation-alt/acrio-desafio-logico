@@ -90,9 +90,54 @@
    levels.push({name:names,pieces});
   });
  }
+
  buildExtraLevels();
 
- // Catálogo limitado a 50 fases com tabuleiro quadrado.
+ // Fases 51–100: tabuleiro quadrado com peças de contornos orgânicos e curvas.
+ // Cada célula é dividida por um corte ondulado compartilhado; as duas peças
+ // usam exatamente os mesmos pontos de corte em sentidos opostos, preservando
+ // a área total e garantindo uma montagem válida sem lacunas.
+ function buildRoundedLevels(){
+  const grids=[[2,2],[2,3],[3,2],[3,3],[3,4],[4,3],[4,4],[4,5],[5,4],[5,5]];
+  const sampleCount=40;
+  for(let phase=51;phase<=100;phase++){
+   const [cols,rows]=grids[(phase-51)%grids.length];
+   const pieces=[];
+   for(let r=0;r<rows;r++)for(let col=0;col<cols;col++){
+    const x0=col*100/cols,x1=(col+1)*100/cols;
+    const y0=r*100/rows,y1=(r+1)*100/rows;
+    const w=x1-x0,h=y1-y0;
+    const horizontal=((phase+r+col)%2===0);
+    const amp=.09+((phase*7+r*3+col*5)%7)*.012;
+    const waves=1+((phase+r*2+col)%3);
+    const offset=((phase*11+r*7+col*13)%31)/31*Math.PI*2;
+    const cut=[];
+    for(let k=0;k<=sampleCount;k++){
+     const t=k/sampleCount;
+     const wave=Math.sin(Math.PI*t)*Math.sin(waves*Math.PI*t+offset)*amp;
+     if(horizontal){
+      cut.push([x0+w*t,y0+h*(.5+wave)]);
+     }else{
+      cut.push([x0+w*(.5+wave),y0+h*t]);
+     }
+    }
+    if(horizontal){
+     // Metades superior e inferior com borda ondulada compartilhada.
+     pieces.push([[x0,y0],...cut,[x1,y0]]);
+     pieces.push([[x0,y1],...cut.slice().reverse(),[x1,y1]]);
+    }else{
+     // Metades esquerda e direita com borda ondulada compartilhada.
+     pieces.push([[x0,y0],...cut,[x0,y1]]);
+     pieces.push([[x1,y0],[x1,y1],...cut.slice().reverse()]);
+    }
+   }
+   const difficulty=phase<=60?"FÁCIL":phase<=70?"MÉDIA":phase<=80?"DIFÍCIL":phase<=90?"MUITO DIFÍCIL":"EXTREMA";
+   levels.push({name:difficulty,pieces});
+  }
+ }
+ buildRoundedLevels();
+
+ // Catálogo com 100 fases e tabuleiro sempre quadrado.
 
  levels.forEach((v,i)=>{if(i<50)v.name=i<10?"FÁCIL":i<20?"MÉDIA":i<30?"DIFÍCIL":i<40?"MUITO DIFÍCIL":"EXTREMA"});
  let level=1,parts=[],drag=null,solved=false,selectedId=null,moveFrame=0;
@@ -105,7 +150,7 @@
  function metrics(){const b=$("egBoard"),safeInset=activeMask?0:24,usableW=Math.max(1,b.clientWidth-safeInset),usableH=Math.max(1,b.clientHeight-safeInset),unit=Math.min(usableW,usableH)/100;return {unit,offsetX:(b.clientWidth-100*unit)/2,offsetY:(b.clientHeight-100*unit)/2}}
  function polygonMarkup(p){
   const d=dims(p),points=p.points.map(([x,y])=>x+","+y).join(" ");
-  return '<svg viewBox="0 0 '+d.w+' '+d.h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wood'+p.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d3a5"/><stop offset=".48" stop-color="#d7aa72"/><stop offset="1" stop-color="#b77d45"/></linearGradient></defs><polygon points="'+points+'" fill="url(#wood'+p.id+')" stroke="#80532e" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  return '<svg viewBox="0 0 '+d.w+' '+d.h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wood'+p.id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d3a5"/><stop offset=".48" stop-color="#d7aa72"/><stop offset="1" stop-color="#b77d45"/></linearGradient></defs><polygon points="'+points+'" fill="url(#wood'+p.id+')" stroke="#80532e" stroke-width="1.2" stroke-linejoin="round"/></svg>';
  }
  function pieceEl(p){
   const b=document.createElement("button");b.type="button";
