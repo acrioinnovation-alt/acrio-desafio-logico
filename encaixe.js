@@ -92,41 +92,7 @@
  }
  buildExtraLevels();
 
- // 50 fases adicionais com tabuleiros em silhuetas irregulares.
- function makeMask(kind,variant){
-  const N=10,m=[];
-  const poly=(x,y,p)=>{let z=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])z=!z}return z};
-  for(let r=0;r<N;r++){const row=[];for(let col=0;col<N;col++){
-   let x=(col+.5)/5-1,y=(r+.5)/5-1;if(variant%4===1)x=-x;else if(variant%4===2){const t=x;x=-y;y=t}else if(variant%4===3){const t=x;x=y;y=-t}let v=false;
-   if(kind==="CASA")v=(y>-.12&&y<.9&&Math.abs(x)<.72)||(y<=-.12&&y>-.9&&Math.abs(x)<.72*(y+.9)/.78);
-   if(kind==="BARCO")v=(y>.02&&y<.58&&Math.abs(x)<.9-(y-.02)*.42)||poly(x,y,[[-.12,.05],[.12,.05],[.12,.9],[-.12,.9]]);
-   if(kind==="ÁRVORE")v=(y>-.9&&y<.88&&Math.abs(x)<.82*(y+.9)/1.78)||(y>.48&&Math.abs(x)<.15);
-   if(kind==="PEIXE")v=x*x/.67+y*y/.38<1||poly(x,y,[[-.7,0],[-1,-.48],[-1,.48]]);
-   if(kind==="FOGUETE")v=x*x/.23+y*y/.78<1||poly(x,y,[[-.28,-.58],[0,-1],[.28,-.58]])||poly(x,y,[[-.35,.35],[-.82,.82],[-.2,.68]])||poly(x,y,[[.35,.35],[.82,.82],[.2,.68]]);
-   if(kind==="CORAÇÃO"){const X=x,Y=-y;v=(X*X+Y*Y-1)**3-X*X*Y*Y*Y<=0;}
-   if(kind==="ESTRELA"){const p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,d=k%2?.43:.96;p.push([Math.cos(a)*d,Math.sin(a)*d])}v=poly(x,y,p);}
-   if(kind==="BORBOLETA")v=((x+.38)**2/.3+(y+.22)**2/.43<1)||((x-.38)**2/.3+(y+.22)**2/.43<1)||((x+.32)**2/.19+(y-.48)**2/.19<1)||((x-.32)**2/.19+(y-.48)**2/.19<1)||Math.abs(x)<.075&&Math.abs(y)<.8;
-   if(kind==="FLOR")v=x*x+y*y<.032||Array.from({length:8},(_,k)=>{const a=k*Math.PI/4;return (x-Math.cos(a)*.48)**2/.24+(y-Math.sin(a)*.48)**2/.13<1}).some(Boolean)||Math.abs(x)<.09&&y>.35&&y<.98;
-   if(kind==="GATO")v=x*x/.52+y*y/.55<1||(x+.34)**2/.22+(y+.48)**2/.24<1||(x-.34)**2/.22+(y+.48)**2/.24<1||poly(x,y,[[-.72,-.48],[-.58,-1],[-.25,-.62]])||poly(x,y,[[.72,-.48],[.58,-1],[.25,-.62]]);
-   if(kind==="AVIÃO")v=poly(x,y,[[-.12,-1],[.12,-1],[.2,-.12],[.92,.48],[.92,.68],[.2,.38],[.14,.94],[-.14,.94],[-.2,.38],[-.92,.68],[-.92,.48],[-.2,-.12]]);
-   row.push(v);
-  }m.push(row)}
-  return m;
- }
- function tileMask(mask,phase){
-  const N=10,used=mask.map(r=>r.map(()=>false)),out=[];
-  for(let r=0;r<N;r++)for(let x=0;x<N;x++)if(mask[r][x]&&!used[r][x]){
-   let w=0;while(x+w<N&&mask[r][x+w]&&!used[r][x+w])w++;
-   let h=1,ok=true;while(r+h<N&&ok){for(let k=0;k<w;k++)if(!mask[r+h][x+k]||used[r+h][x+k]){ok=false;break}if(ok)h++}
-   for(let yy=r;yy<r+h;yy++)for(let xx=x;xx<x+w;xx++)used[yy][xx]=true;
-   const x0=x*10,x1=(x+w)*10,y0=r*10,y1=(r+h)*10;
-   if(w*h>1&&(out.length+phase)%5===0){out.push([[x0,y0],[x1,y0],[x1,y1]]);out.push([[x0,y0],[x1,y1],[x0,y1]])}
-   else out.push([[x0,y0],[x1,y0],[x1,y1],[x0,y1]]);
-  }
-  return out;
- }
- const silhouetteNames=["CASA","BARCO","ÁRVORE","PEIXE","FOGUETE","CORAÇÃO","ESTRELA","BORBOLETA","FLOR","GATO","AVIÃO"];
- for(let i=0;i<50;i++){const kind=silhouetteNames[i%silhouetteNames.length],mask=makeMask(kind,Math.floor(i/silhouetteNames.length)),pieces=tileMask(mask,i+1),boardArea=mask.flat().filter(Boolean).length*100;levels.push({name:i<12?"MÉDIA":i<26?"DIFÍCIL":i<40?"MUITO DIFÍCIL":"EXTREMA",pieces,mask,boardArea,shapeName:kind});}
+ // Catálogo limitado a 50 fases com tabuleiro quadrado.
 
  levels.forEach((v,i)=>{if(i<50)v.name=i<10?"FÁCIL":i<20?"MÉDIA":i<30?"DIFÍCIL":i<40?"MUITO DIFÍCIL":"EXTREMA"});
  let level=1,parts=[],drag=null,solved=false,selectedId=null,moveFrame=0;
