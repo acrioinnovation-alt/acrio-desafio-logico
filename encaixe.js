@@ -241,15 +241,31 @@
    drag.el.style.left=(drag.clientX-drag.grabX)+"px";drag.el.style.top=(drag.clientY-drag.grabY)+"px";
   });
  }
- function projections(poly,axis){const values=poly.map(([x,y])=>x*axis[0]+y*axis[1]);return [Math.min(...values),Math.max(...values)]}
- function overlaps(a,b){
-  const pa=absolute(a),pb=absolute(b),eps=1e-7;
-  for(const poly of [pa,pb])for(let i=0;i<poly.length;i++){
-   const p=poly[i],q=poly[(i+1)%poly.length],axis=[-(q[1]-p[1]),q[0]-p[0]];
-   const A=projections(pa,axis),B=projections(pb,axis);
-   if(A[1]<=B[0]+eps||B[1]<=A[0]+eps)return false;
+ function pointOnSegment(p,a,b,eps=1e-7){
+  const cross=(p[0]-a[0])*(b[1]-a[1])-(p[1]-a[1])*(b[0]-a[0]);
+  if(Math.abs(cross)>eps)return false;
+  return p[0]>=Math.min(a[0],b[0])-eps&&p[0]<=Math.max(a[0],b[0])+eps&&p[1]>=Math.min(a[1],b[1])-eps&&p[1]<=Math.max(a[1],b[1])+eps;
+ }
+ function pointInside(poly,p){
+  let inside=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+   const a=poly[i],b=poly[j];
+   if(pointOnSegment(p,a,b))return false;
+   if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])inside=!inside;
   }
-  return true;
+  return inside;
+ }
+ function properSegmentsCross(a,b,c,d){
+  const orient=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+  const ab1=orient(a,b,c),ab2=orient(a,b,d),cd1=orient(c,d,a),cd2=orient(c,d,b);
+  return ((ab1>1e-7&&ab2< -1e-7)||(ab1< -1e-7&&ab2>1e-7))&&((cd1>1e-7&&cd2< -1e-7)||(cd1< -1e-7&&cd2>1e-7));
+ }
+ function overlaps(a,b){
+  const pa=absolute(a),pb=absolute(b);
+  for(let i=0;i<pa.length;i++)for(let j=0;j<pb.length;j++){
+   if(properSegmentsCross(pa[i],pa[(i+1)%pa.length],pb[j],pb[(j+1)%pb.length]))return true;
+  }
+  return pa.some(p=>pointInside(pb,p))||pb.some(p=>pointInside(pa,p));
  }
  function inside(p){
   const pts=absolute(p),eps=.01;if(!activeMask)return pts.every(([x,y])=>x>=-eps&&y>=-eps&&x<=100+eps&&y<=100+eps);
