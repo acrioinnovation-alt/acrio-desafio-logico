@@ -55,7 +55,7 @@
   const grids=[[2,2],[2,3],[3,2],[3,3]];
   // Repetimos combinações para manter 45 fases sem criar peças pequenas.
   grids.forEach(([cols,rows],g)=>{for(let variant=0;variant<12;variant++)patterns.push({cols,rows,variant,g})});
-  patterns.forEach(({cols,rows,variant,g},idx)=>{
+  patterns.slice(0,45).forEach(({cols,rows,variant,g},idx)=>{
    const phase=idx+6, pieces=[];
    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
     const x0=c*100/cols,x1=(c+1)*100/cols;
