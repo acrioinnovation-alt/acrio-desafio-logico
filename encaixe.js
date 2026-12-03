@@ -7,6 +7,7 @@
  const style=document.createElement("style");
  style.textContent="#egBoard{position:relative!important;isolation:isolate;overflow:hidden!important;box-sizing:border-box!important;border:12px solid transparent!important;border-radius:11px!important;background:linear-gradient(145deg,#f3e1c2,#e7cda2) padding-box,linear-gradient(145deg,#e0b77f,#86552e 52%,#c08a50) border-box!important;box-shadow:0 0 0 1px #56351e,0 7px 14px #65401e55!important}#egBoard:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;border:2px solid #986538;box-shadow:inset 0 0 0 4px #f6e6c9,inset 0 0 0 6px #b17a45;border-radius:1px}#egBoard .eg-piece{z-index:3!important}#egBoard .eg-piece svg,#egTray .eg-piece svg{overflow:hidden!important}#egTray{display:flex!important;flex-flow:row wrap!important;grid-template-columns:none!important;grid-auto-rows:auto!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:8px!important}#egTray .eg-piece{position:relative!important;left:auto!important;top:auto!important;transform:none!important;flex:none!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;box-sizing:border-box!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;border-radius:0!important}#egTray .eg-piece svg{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}#egTray .eg-piece.selected,#egBoard .eg-piece.selected{outline:none!important;outline-offset:0!important;border:0!important;border-radius:0!important}#egBoard .eg-piece{padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-sizing:border-box!important}";
  style.textContent += "#egBoard.eg-irregular{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}#egBoard.eg-irregular:before{display:none!important}#egBoard .eg-piece.dragging{position:fixed!important;z-index:9999!important;pointer-events:none!important}";
+ style.textContent += "#egTray .eg-piece{touch-action:none!important;cursor:grab!important}#egTray .eg-piece:active{cursor:grabbing!important}#egBoard .eg-piece{touch-action:none!important;cursor:grab!important}#egBoard .eg-piece:active{cursor:grabbing!important}";
  document.head.appendChild(style);
  const levels=[
   {name:"FÁCIL",pieces:[
@@ -51,8 +52,9 @@
  // recompõe o quadrado sem lacunas ou sobreposições.
  function buildExtraLevels(){
   const patterns=[];
-  const grids=[[2,3],[3,2],[3,3],[2,4],[4,2],[3,4],[4,3],[4,4],[3,5],[5,3],[4,5],[5,4],[5,5],[2,5],[5,2]];
-  grids.forEach(([cols,rows],g)=>{for(let variant=0;variant<3;variant++)patterns.push({cols,rows,variant,g})});
+  const grids=[[2,2],[2,3],[3,2],[3,3]];
+  // Repetimos combinações para manter 45 fases sem criar peças pequenas.
+  grids.forEach(([cols,rows],g)=>{for(let variant=0;variant<12;variant++)patterns.push({cols,rows,variant,g})});
   patterns.forEach(({cols,rows,variant,g},idx)=>{
    const phase=idx+6, pieces=[];
    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
@@ -98,7 +100,7 @@
  // usam exatamente os mesmos pontos de corte em sentidos opostos, preservando
  // a área total e garantindo uma montagem válida sem lacunas.
  function buildRoundedLevels(){
-  const grids=[[2,2],[2,3],[3,2],[3,3],[3,4],[4,3],[4,4],[4,5],[5,4],[5,5]];
+  const grids=[[2,2],[2,3],[3,2],[3,3]];
   const sampleCount=40;
   for(let phase=51;phase<=100;phase++){
    const [cols,rows]=grids[(phase-51)%grids.length];
