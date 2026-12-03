@@ -61,7 +61,7 @@
     const x0=c*100/cols,x1=(c+1)*100/cols;
     const y0=r*100/rows,y1=(r+1)*100/rows;
     const mode=(r*3+c*5+phase+variant+g)%6;
-    const w=x1-x0,h=y1-y0,dx=w*.34,dy=h*.34;
+    const w=x1-x0,h=y1-y0,dx=w*.48,dy=h*.48;
     if(mode===0) pieces.push([[x0,y0],[x1,y0],[x1,y1],[x0,y1]]);
     else if(mode===1){
      pieces.push([[x0,y0],[x1,y0],[x1,y1]]);
@@ -82,7 +82,7 @@
      pieces.push([[x1,y1],[x1-dx,y1],[x1,y1-dy]]);
     }else{
      // Um paralelogramo e dois triângulos que completam exatamente a célula.
-     const dx=w*.26;
+     const dx=w*.5;
      pieces.push([[x0+dx,y0],[x1,y0],[x1-dx,y1],[x0,y1]]);
      pieces.push([[x0,y0],[x0+dx,y0],[x0,y1]]);
      pieces.push([[x1,y0],[x1,y1],[x1-dx,y1]]);
