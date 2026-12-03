@@ -124,7 +124,7 @@
     if(horizontal){
      // Metades superior e inferior com borda ondulada compartilhada.
      pieces.push([[x0,y0],...cut,[x1,y0]]);
-     pieces.push([[x0,y1],...cut.slice().reverse(),[x1,y1]]);
+     pieces.push([[x0,y1],[x1,y1],...cut.slice().reverse()]);
     }else{
      // Metades esquerda e direita com borda ondulada compartilhada.
      pieces.push([[x0,y0],...cut,[x0,y1]]);
