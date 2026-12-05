@@ -27,22 +27,22 @@ style.textContent=`
 @media(max-width:390px){.tower-board{min-height:265px!important;padding-left:3px!important;padding-right:3px!important}.tower-peg{min-height:235px!important}.tower-rod{height:166px!important}.tower-pile{height:147px!important;bottom:39px}.tower-disk{flex-basis:19px;height:19px!important}.tower-label{font-size:9px!important}}
 `;
 style.textContent += `
-.tower-board{min-height:310px!important;padding:14px 7px 18px!important;border:1px solid #b7d9eb!important;border-radius:22px!important;background:linear-gradient(180deg,#eff9ff 0%,#d9effb 70%,#c8e5f3 100%)!important;box-shadow:inset 0 2px 0 #fff,0 8px 18px #37647d22!important;perspective:1000px}
-.tower-board:before{opacity:.12!important;background:repeating-linear-gradient(0deg,transparent 0 24px,#5794b018 25px 26px,transparent 27px 48px)!important}
-.tower-base{left:4%!important;right:4%!important;bottom:13px!important;height:18px!important;border-radius:8px!important;background:linear-gradient(180deg,#d9f0fb 0%,#79b6d4 48%,#397b9f 100%)!important;box-shadow:0 5px 8px #315b7444,inset 0 2px 2px #fff!important}
-.tower-peg{min-height:270px!important;padding-bottom:27px!important;border:0!important;background:transparent!important}
-.tower-peg.selected{background:linear-gradient(180deg,#fff9,transparent 78%)!important;outline:2px solid #76bddc!important;outline-offset:-4px!important}
-.tower-rod{left:calc(50% - 5px)!important;bottom:40px!important;width:10px!important;height:196px!important;border-radius:8px 8px 3px 3px!important;background:linear-gradient(90deg,#527c91 0%,#bce4f2 28%,#f8fdff 50%,#86b8cc 75%,#47768c 100%)!important;box-shadow:1px 2px 4px #31566a66,inset 1px 0 2px #fff!important}
-.tower-rod:before{background:linear-gradient(180deg,#fff,#70a9c1)!important}
+.tower-board{min-height:310px!important;padding:14px 7px 18px!important;border:1px solid #9a7049!important;border-radius:22px!important;background:linear-gradient(155deg,#f4dfbd 0%,#d9b17d 48%,#b98753 100%)!important;box-shadow:inset 0 2px 0 #fff9,inset 0 -7px 12px #68401f55,0 8px 18px #593b2330!important}
+.tower-board:before{opacity:.2!important;background:repeating-linear-gradient(7deg,transparent 0 17px,#80532e22 18px,#fff0 20px,transparent 34px)!important}
+.tower-base{left:4%!important;right:4%!important;bottom:13px!important;height:18px!important;border-radius:6px!important;background:linear-gradient(180deg,#e6c18d 0%,#b9824c 48%,#80512d 100%)!important;box-shadow:0 5px 8px #4c2e1c55,inset 0 2px 2px #fff9,inset 0 -2px 2px #603c25!important}
+.tower-peg{min-height:270px!important;padding-bottom:27px!important;border:0!important;background:transparent!important;transform:none!important;transition:none!important}
+.tower-peg.selected{background:linear-gradient(180deg,#fff3,transparent 78%)!important;outline:2px solid #a97948!important;outline-offset:-4px!important;transform:none!important}
+.tower-peg.drop-target{background:#fff5!important}
+.tower-rod{left:calc(50% - 6px)!important;bottom:40px!important;width:12px!important;height:196px!important;border-radius:8px 8px 3px 3px!important;background:linear-gradient(90deg,#704322 0%,#bd8a54 24%,#f0d2a0 48%,#a36c3d 72%,#69401f 100%)!important;box-shadow:2px 2px 4px #4d2f1b66,inset 1px 0 2px #fff9!important}
+.tower-rod:before{background:linear-gradient(180deg,#f3d5a4,#8c5b30)!important}
 .tower-pile{bottom:40px!important;height:174px!important;gap:2px!important}
-.tower-disk{flex:0 0 21px!important;height:21px!important;border:1px solid #ffffffaa!important;border-radius:8px 8px 6px 6px!important;background:linear-gradient(180deg,#ffffff88 0%,var(--disk-color,#399cc4) 25%,var(--disk-color,#399cc4) 72%,#174d6b 100%)!important;box-shadow:0 3px 4px #28546c55,inset 0 2px 2px #fff9,inset 0 -2px 2px #174d6b66!important;transform:none!important;transition:filter .15s ease,opacity .15s ease!important;animation:towerSettle .22s ease-out both}
-.tower-disk:before{left:7px!important;right:7px!important;top:3px!important;height:3px!important;background:#ffffffb8!important}
-.tower-disk:after{width:12px!important;height:7px!important;background:linear-gradient(180deg,#17465d,#a8d9e9)!important;box-shadow:inset 0 2px 2px #12384aaa,0 1px 0 #fff!important}
-.tower-disk.lifted{opacity:.3!important;transform:none!important}
-.tower-drag-ghost{filter:drop-shadow(0 10px 8px #20485c66)!important}
-.tower-label{color:#35657d!important;font-size:10px!important;letter-spacing:1.3px!important;text-shadow:0 1px #fff!important}
-@keyframes towerSettle{from{filter:brightness(1.15);translate:0 -5px}to{filter:brightness(1);translate:0 0}}
-@media(max-width:390px){.tower-board{min-height:280px!important}.tower-peg{min-height:245px!important}.tower-rod{height:174px!important}.tower-pile{height:154px!important}.tower-disk{flex-basis:19px!important;height:19px!important}}
+.tower-disk{flex:0 0 21px!important;height:21px!important;max-width:96%;border:1px solid #70451f!important;border-radius:7px 7px 5px 5px!important;background:repeating-linear-gradient(0deg,transparent 0 4px,#8c542b18 4px 5px),linear-gradient(180deg,#f4d6a0 0%,#d9a064 22%,#bd8149 70%,#8b552e 100%)!important;box-shadow:0 3px 4px #4a2c1966,inset 0 2px 2px #fff9,inset 0 -2px 2px #70431f88!important;transform:none!important;transition:filter .15s ease,opacity .15s ease!important;animation:none!important}
+.tower-disk:before{left:6px!important;right:6px!important;top:3px!important;height:3px!important;background:#fff9!important}
+.tower-disk:after{width:13px!important;height:8px!important;background:linear-gradient(180deg,#58371f,#a87847)!important;box-shadow:inset 0 2px 2px #321d11aa,0 1px 0 #f4d3a0!important}
+.tower-disk.lifted{opacity:.35!important;transform:none!important}
+.tower-drag-ghost{filter:drop-shadow(0 8px 5px #39231366)!important;transform:none!important}
+.tower-label{color:#684322!important;font-size:10px!important;letter-spacing:1.3px!important;text-shadow:0 1px #fff8!important}
+@media(max-width:390px){.tower-board{min-height:280px!important;padding-left:3px!important;padding-right:3px!important}.tower-peg{min-height:245px!important}.tower-rod{height:174px!important}.tower-pile{height:154px!important}.tower-disk{flex-basis:19px!important;height:19px!important}.tower-label{font-size:9px!important}}
 `;
 if(!document.getElementById(style.id))document.head.appendChild(style);
 function readDone(){try{return JSON.parse(localStorage.getItem("tower_done")||"[]")}catch(e){return[]}}
