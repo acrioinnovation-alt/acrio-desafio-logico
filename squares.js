@@ -85,7 +85,7 @@
  }
  const catalog=makeCatalog();
  let phase=1,board=new Set(),selected=null,locked=false,score=0,best=Number(localStorage.getItem("quadrados_best")||0);
- const completed=()=>{try{const a=JSON.parse(localStorage.getItem("quadrados_completed")||"[]");return Array.isArray(a)?a:[]}catch(e){return []}};
+ const completed=()=>{try{const a=JSON.parse(localStorage.getItem("quadrados_completed")||"[]");return Array.isArray(a)?a.filter(n=>Number.isInteger(n)&&n>=1&&n<=25):[]}catch(e){return []}};
  const saveDone=n=>{const a=completed();if(!a.includes(n)){a.push(n);a.sort((x,y)=>x-y);localStorage.setItem("quadrados_completed",JSON.stringify(a))}return a};
  function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
  function difficulty(n){return n<=10?"FÁCIL":n<=20?"MÉDIO":n<=30?"DIFÍCIL":n<=40?"MUITO DIFÍCIL":"DESAFIADOR"}
