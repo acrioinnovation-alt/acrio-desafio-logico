@@ -1,4 +1,4 @@
-// Palitos em Formas — 50 fases com validação por geometria, não por desenho único.
+// Palitos em Formas — 25 fases progressivas com validação geométrica.
 (() => {
  const GRID=5;
  const $=id=>document.getElementById(id);
@@ -33,11 +33,16 @@
  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  function pickCells(amount){
-  const candidates=shuffle(Array.from({length:GRID*GRID},(_,i)=>[i%GRID,Math.floor(i/GRID)]));
-  const chosen=[];
-  for(const cell of candidates){
-   if((!chosen.length||chosen.some(([x,y])=>Math.abs(x-cell[0])===1&&Math.abs(y-cell[1])===1))&&chosen.every(([x,y])=>Math.abs(x-cell[0])+Math.abs(y-cell[1])>1))chosen.push(cell);
-   if(chosen.length===amount)return chosen;
+  const seeds=shuffle([[1,1],[2,1],[3,1],[1,2],[2,2],[3,2],[1,3],[2,3],[3,3]]);
+  for(const [sx,sy] of seeds){
+   const candidates=shuffle(Array.from({length:GRID*GRID},(_,i)=>[i%GRID,Math.floor(i/GRID)]).filter(([x,y])=>Math.abs(x-sx)<=2&&Math.abs(y-sy)<=2));
+   const chosen=[];
+   for(const [cx,cy] of candidates){
+    const touches=chosen.some(([x,y])=>Math.abs(x-cx)===1&&Math.abs(y-cy)===1);
+    const separated=chosen.every(([x,y])=>Math.abs(x-cx)+Math.abs(y-cy)>1);
+    if((!chosen.length||touches)&&separated)chosen.push([cx,cy]);
+    if(chosen.length===amount)return chosen;
+   }
   }
   return null;
  }
@@ -46,10 +51,10 @@
   for(const [x,y] of cells){add(edges,x,y,"H");add(edges,x,y+1,"H");add(edges,x,y,"V");add(edges,x+1,y,"V")}
   return edges;
  }
- function amountForPhase(n){return n<=10?4:n<=20?5:n<=30?6:n<=40?7:n<=45?8:9}
+ function amountForPhase(n){return n<=5?4:n<=10?5:n<=15?6:n<=20?7:8}
  function makeCatalog(){
   const catalog=[],possible=allEdges(),used=new Set();
-  for(let n=1;n<=50;n++){
+  for(let n=1;n<=25;n++){
    const targetCount=amountForPhase(n);
    let puzzle=null;
    for(let attempt=0;attempt<12000&&!puzzle;attempt++){
@@ -58,7 +63,8 @@
     const target=makeTarget(cells);
     if(countSquares(target)!==targetCount||countRectangles(target)!==0)continue;
     const sources=shuffle([...target]);
-    const decoys=shuffle(possible.filter(e=>!target.has(e)));
+    const targetPoints=[...target].flatMap(ends);
+    const decoys=shuffle(possible.filter(e=>!target.has(e)&&ends(e).some(p=>targetPoints.some(q=>Math.abs(p.x-q.x)+Math.abs(p.y-q.y)<=1))));
     for(const source of sources){
      for(const decoy of decoys){
       const initial=new Set(target);initial.delete(source);initial.add(decoy);
@@ -86,7 +92,7 @@
  window.showSquarePhases=()=>{
   $("levelPill").textContent="PALITOS EM FORMAS";
   const list=$("squarePhaseList"),done=completed();list.innerHTML="";
-  for(let i=1;i<=50;i++){const b=document.createElement("button");b.className="phase-btn"+(done.includes(i)?" done":"");b.textContent=String(i).padStart(2,"0");b.onclick=()=>start(i);list.appendChild(b)}
+  for(let i=1;i<=25;i++){const b=document.createElement("button");b.className="phase-btn"+(done.includes(i)?" done":"");b.textContent=String(i).padStart(2,"0");b.onclick=()=>start(i);list.appendChild(b)}
   screen("squarePhases");
  };
  function start(n){phase=n;board=new Set(catalog[n-1].initial);selected=null;locked=false;score=0;screen("squares");render()}
@@ -95,8 +101,8 @@
   $("levelPill").textContent="PALITOS EM FORMAS · FASE "+phase;
   $("squareLevelTag").textContent="FASE "+phase+" · PALITOS EM FORMAS";
   $("squareDifficulty").textContent=difficulty(phase);
-  $("squareDone").textContent=done.length+"/50";$("squareBest").textContent=best;
-  $("squareBar").style.width=(done.length/50*100)+"%";
+  $("squareDone").textContent=done.length+"/25";$("squareBest").textContent=best;
+  $("squareBar").style.width=(done.length/25*100)+"%";
   $("squareInstruction").textContent="Forme exatamente "+p.targetCount+" "+(p.targetCount===1?"quadrado":"quadrados")+" movendo um palito.";
   $("squareFeedback").className="feedback";$("squareFeedback").textContent="";
   const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -137,10 +143,10 @@
   localStorage.setItem("quadrados_best",String(best));
   const done=saveDone(phase);
   $("squareFeedback").className="feedback show good";
-  $("squareFeedback").textContent=phase===50?"Excelente! Você concluiu as 50 fases de Palitos em Formas!":"Muito bem! Quantidade correta.";
+  $("squareFeedback").textContent=phase===25?"Excelente! Você concluiu as 25 fases de Palitos em Formas!":"Muito bem! Quantidade correta.";
   $("squareDone").textContent=done.length+"/50";$("squareBest").textContent=best;
   $("squareBar").style.width=(done.length/50*100)+"%";
-  const next=phase<50?phase+1:null,btn=document.createElement("button");
+  const next=phase<25?phase+1:null,btn=document.createElement("button");
   btn.className="btn primary start";btn.textContent=next?"PRÓXIMA FASE →":"VER FASES";
   btn.onclick=()=>next?start(next):window.showSquarePhases();
   $("squareFeedback").appendChild(btn);
