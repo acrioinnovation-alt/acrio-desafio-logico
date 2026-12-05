@@ -301,7 +301,7 @@ button.coin-cell.selected{outline:3px solid #2f83b7;outline-offset:1px;z-index:1
 <button class="category" onclick="showTowerPhases()"><div class="symbol">♜</div><strong>ORGANIZE AS TORRES</strong><span>50 fases · Transfira os discos respeitando as regras</span></button>
 <button class="category" onclick="showCountShapesPhases()"><div class="symbol">▦</div><strong>CONTE AS FIGURAS</strong><span>100 fases · Figuras planas e cubos</span></button>
 <button class="category" onclick="showOneStrokePhases()"><div class="symbol">⌁</div><strong>DESAFIO TRAÇO ÚNICO</strong><span>50 fases · Percorra todos os traços sem repetir linhas</span></button>
-<button class="category" onclick="showMatchModes()"><div class="symbol">〽</div><strong>DESAFIO DOS PALITOS</strong><span>100 fases · Equações e desafios de quadrados</span></button>
+<button class="category" onclick="showMatchModes()"><div class="symbol">〽</div><strong>DESAFIO DOS PALITOS</strong><span>50 fases · Corrija equações movendo palitos</span></button>
 <button class="category" onclick="showMemoryFamily()"><div class="symbol">🧠</div><strong>MEMÓRIA</strong><span>2 modalidades · 100 fases de memória visual e sequência</span></button>
 
 
@@ -330,7 +330,7 @@ button.coin-cell.selected{outline:3px solid #2f83b7;outline-offset:1px;z-index:1
 <div class="card"><h2>Desafio dos Palitos</h2><p class="desc">Escolha o tipo de desafio.</p>
 <div class="category-grid">
 <button class="category" onclick="showMatchPhases()"><div class="symbol">＝</div><strong>CORRIJA A EQUAÇÃO</strong><span>50 fases · Mova um palito para corrigir a conta</span></button>
-<button class="category" onclick="showSquarePhases()"><div class="symbol">□</div><strong>PALITOS EM FORMAS</strong><span>50 fases · Forme a quantidade pedida de quadrados</span></button>
+
 </div></div>
 </section>
 <section id="matchPhases" class="screen">
@@ -350,22 +350,6 @@ button.coin-cell.selected{outline:3px solid #2f83b7;outline-offset:1px;z-index:1
 <div class="match-actions"><button class="btn secondary" onclick="showMatchPhases()">FASES</button><button class="btn secondary" onclick="resetMatchMove()">RECOMEÇAR ↻</button></div>
 </div><p class="foot">Segure um palito e arraste até um espaço vazio. Nenhum palito pode ser criado ou descartado.</p>
 </section>
-<section id="squarePhases" class="screen">
-<div class="phase-head"><button class="btn secondary" style="width:auto;padding:10px 13px" onclick="showMatchModes()">← VOLTAR</button><span class="tag">25 FASES</span></div>
-<div class="card"><h2>Palitos em Formas</h2><p class="desc">25 desafios progressivos. Mova um palito para formar a quantidade pedida de quadrados; as peças ficam agrupadas em uma única configuração.</p><div class="phase-list" id="squarePhaseList"></div></div>
-</section>
-<section id="squares" class="screen">
-<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b id="squareDone">0/25</b><span>Concluídas</span></div><div class="stat"><b id="squareBest">0</b><span>Recorde</span></div></div>
-<div class="progress"><i id="squareBar"></i></div>
-<div class="card">
-<div class="tagrow"><span class="tag" id="squareLevelTag">FASE 1 · QUADRADOS</span><span class="difficulty" id="squareDifficulty">INICIANTE</span></div>
-<p class="instruction" id="squareInstruction">Forme a quantidade indicada de quadrados movendo um palito.</p>
-<div class="square-board" id="squareBoard" aria-label="Figura de palitos formando quadrados"></div>
-<div id="squareFeedback" class="feedback" aria-live="polite"></div>
-<div class="match-actions"><button class="btn secondary" onclick="showSquarePhases()">FASES</button><button class="btn secondary" onclick="resetSquareMove()">RECOMEÇAR ↻</button></div>
-</div>
-</section>
-
 <section id="balancePhases" class="screen">
 <div class="phase-head"><button class="btn secondary" style="width:auto;padding:10px 13px" onclick="goHome()">← MENU</button><span class="tag" id="balancePhaseCount">32 DESAFIOS</span></div>
 <div class="card"><h2>Desafio das Balanças</h2><div class="phase-list" id="balancePhaseList"></div></div>
@@ -431,4 +415,4 @@ button.coin-cell.selected{outline:3px solid #2f83b7;outline-offset:1px;z-index:1
 <section id="memoryImagesPhases" class="screen"><div class="phase-head"><button class="btn secondary" style="width:auto;padding:10px 13px" onclick="showMemoryFamily()">← VOLTAR</button><span class="tag">50 FASES</span></div><div class="card"><h2>Memória de Imagens</h2><p class="desc">Observe as imagens uma por vez. Depois, toque nelas na ordem em que apareceram.</p><div class="memory-summary" id="memoryImagesDoneTotal">0/50 concluídas</div><div class="phase-list" id="memoryImagesPhaseList"></div></div></section>
 <section id="memoryImagesGame" class="screen"><div class="phase-head"><button class="btn secondary" style="width:auto;padding:10px 13px" onclick="showMemoryImagesPhases()">← FASES</button><span class="tag" id="memoryImagesTag">FASE 1 DE 50</span></div><div class="stats"><div class="stat"><b id="memoryImagesDone">0/50</b><span>Concluídas</span></div><div class="stat"><b id="memoryImagesLength">3 imagens</b><span>Sequência</span></div><div class="stat"><b id="memoryImagesDifficulty">FÁCIL</b><span>Nível</span></div></div><div class="progress"><i id="memoryImagesProgress"></i></div><div class="card"><h2>Memorize as imagens</h2><p class="instruction" id="memoryImagesInstruction">Observe as imagens na ordem em que aparecem.</p><div class="memory-turn" id="memoryImagesTurn">PREPARE-SE</div><div class="memory-picture-preview" id="memoryImagesPreview"><div class="memory-picture-big" id="memoryPictureBig">?</div><div class="memory-picture-caption" id="memoryPictureCaption">Prepare-se...</div></div><div class="memory-slots" id="memoryImagesSlots"></div><div class="memory-picture-options" id="memoryImagesOptions"></div><div id="memoryImagesFeedback" class="feedback" aria-live="polite"></div><div class="memory-controls"><button class="btn secondary" onclick="showMemoryImagesPhases()">ESCOLHER FASE</button><button class="btn secondary" id="memoryImagesReplay" onclick="replayMemoryImages()" disabled>VER IMAGENS ↻</button></div><button class="btn secondary start" id="memoryImagesRetry" onclick="retryMemoryImages()" disabled>TENTAR NOVAMENTE</button><button class="btn secondary start" onclick="resetMemoryImages()">REINICIAR FASE</button></div></section>
 
-</main><script src="game.js"></script><script src="visual-different.js"></script><script src="matchsticks.js"></script><script src="squares.js"></script><script src="balance.js"></script><script src="encaixe.js"></script><script src="conte-figuras.js"></script><script src="conte-cubos.js"></script><script src="um-so-traco.js"></script><script src="organize-torres.js"></script><script src="desafio-baldes.js"></script><script src="cordas.js"></script><script src="memoria.js"></script></body></html>
+</main><script src="game.js"></script><script src="visual-different.js"></script><script src="matchsticks.js"></script><script src="balance.js"></script><script src="encaixe.js"></script><script src="conte-figuras.js"></script><script src="conte-cubos.js"></script><script src="um-so-traco.js"></script><script src="organize-torres.js"></script><script src="desafio-baldes.js"></script><script src="cordas.js"></script><script src="memoria.js"></script></body></html>
