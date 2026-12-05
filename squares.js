@@ -114,7 +114,6 @@
   const spanX=maxX-minX,spanY=maxY-minY,pad=28,unit=Math.min(64,300/Math.max(spanX,spanY,1));
   const width=spanX*unit+pad*2,height=spanY*unit+pad*2;
   svg.setAttribute("viewBox",(minX*unit-pad)+" "+(minY*unit-pad)+" "+width+" "+height);
-  for(let y=minY;y<=maxY;y++)for(let x=minX;x<=maxX;x++)line("circle",{cx:x*unit,cy:y*unit,r:3,class:"square-node"});
   const edges=allEdges().filter(id=>ends(id).every(q=>q.x>=minX&&q.x<=maxX&&q.y>=minY&&q.y<=maxY));
   for(const id of edges){
    const {o,x,y}=parse(id),x1=x*unit,y1=y*unit,x2=x1+(o==="H"?unit:0),y2=y1+(o==="V"?unit:0),occupied=board.has(id),isSelected=selected===id;
