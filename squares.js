@@ -144,8 +144,8 @@
   const done=saveDone(phase);
   $("squareFeedback").className="feedback show good";
   $("squareFeedback").textContent=phase===25?"Excelente! Você concluiu as 25 fases de Palitos em Formas!":"Muito bem! Quantidade correta.";
-  $("squareDone").textContent=done.length+"/50";$("squareBest").textContent=best;
-  $("squareBar").style.width=(done.length/50*100)+"%";
+  $("squareDone").textContent=done.length+"/25";$("squareBest").textContent=best;
+  $("squareBar").style.width=(done.length/25*100)+"%";
   const next=phase<25?phase+1:null,btn=document.createElement("button");
   btn.className="btn primary start";btn.textContent=next?"PRÓXIMA FASE →":"VER FASES";
   btn.onclick=()=>next?start(next):window.showSquarePhases();
