@@ -93,6 +93,31 @@ style.textContent += `
  .tower-disk{flex-basis:19px!important;height:19px!important}
 }
 `;
+
+style.textContent += `
+/* Mantém cada disco com as mesmas dimensões em qualquer estado */
+.tower-disk,
+.tower-disk:hover,
+.tower-disk:focus,
+.tower-disk:active,
+.tower-disk.top,
+.tower-disk.lifted,
+.tower-drag-ghost{
+ box-sizing:border-box!important;
+ flex-shrink:0!important;
+ transform:none!important;
+ animation:none!important;
+}
+.tower-disk:active,.tower-disk:focus,.tower-disk:hover{
+ filter:none!important;
+}
+.tower-disk.lifted{
+ opacity:.35!important;
+}
+.tower-drag-ghost{
+ transform:none!important;
+}
+`;
 if(!document.getElementById(style.id))document.head.appendChild(style);
 function readDone(){try{return JSON.parse(localStorage.getItem("tower_done")||"[]")}catch(e){return[]}}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
