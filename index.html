@@ -38,43 +38,9 @@
 .match-actions .btn{font-size:12px}
 .match-seg:focus{outline:2px solid var(--cyan);outline-offset:2px}
 
-/* Desafio das Balanças — visual mobile inspirado nos desafios virais */
-.balance-intro{margin:12px 0 14px;text-align:center}.balance-intro h2{font-size:23px;margin:0 0 5px}.balance-intro p{font-size:12px;color:var(--muted);margin:0}
-.balance-scene{padding:14px 10px;border-radius:18px;background:linear-gradient(160deg,#f7fbff,#dcecff);color:#152844;border:1px solid #b9d5f2;box-shadow:inset 0 2px 0 #fff;overflow:hidden}
-.balance-row{display:grid;grid-template-columns:25px minmax(0,1fr) 18px 65px;align-items:center;gap:5px;padding:10px 3px;border-bottom:1px solid #c8d9ec}
-.balance-row:last-child{border-bottom:0}
-.balance-number{width:23px;height:23px;border-radius:50%;background:#1d4f83;color:white;display:grid;place-items:center;font-size:11px;font-weight:950}
-.balance-pan{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;position:relative}
-.balance-pan:after{content:"";position:absolute;bottom:-5px;left:10%;right:10%;height:5px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,#718aa8,#dce8f6,#718aa8);opacity:.8}
-.balance-equals{font-size:21px;font-weight:1000;color:#33577d;text-align:center}
-.balance-weight{font-size:23px;font-weight:1000;text-align:center;color:#123c69;background:linear-gradient(145deg,#fff,#e6f1ff);border:1px solid #abc7e5;border-radius:12px;padding:7px 2px;box-shadow:0 3px 0 #b3cce5}
-.balance-weight small{font-size:10px;display:block;line-height:1;color:#55718f}
-.balance-animal{width:64px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
-.balance-animal img{width:52px;height:52px;object-fit:cover;border-radius:14px;background:#fff;border:2px solid #fff;box-shadow:0 3px 8px #28496a35}
-.balance-animal span{font-size:9px;font-weight:850;color:#294968;white-space:nowrap}
-.balance-plus{font-size:18px;font-weight:1000;color:#50739a}
-.balance-animal-chip{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-.balance-animal-chip .balance-animal{width:70px}
-.balance-animal-chip .balance-animal img{width:58px;height:58px}
-.balance-animal-chip>span{font-size:10px;font-weight:850;color:#dbeaff}
-.balance-animals{display:flex;justify-content:space-evenly;gap:8px;margin:12px 0 4px;padding:10px;background:#10223b;border:1px solid #345477;border-radius:15px}
-.balance-question{margin:13px 0 9px;text-align:center;padding:13px 10px;border-radius:14px;background:linear-gradient(100deg,#ffdc8b,#ffc75e);color:#53350a;font-size:17px;font-weight:1000;box-shadow:0 4px 0 #d49a38}
-.balance-answer-display{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding:13px 16px;min-height:58px;border:1px solid #54759b;border-radius:14px;background:#0b1d31;color:#fff}
-.balance-answer-value{font-size:25px;font-weight:1000;letter-spacing:2px;min-width:0;overflow:hidden}
-.balance-answer-value.empty{color:#8fa6c2;font-size:14px;letter-spacing:0}
-.balance-answer-unit{font-size:13px;font-weight:900;color:#9fb8d5}
-.balance-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.balance-key{min-height:52px;border:1px solid #49698e;border-radius:13px;background:linear-gradient(145deg,#294d73,#193653);color:#fff;font-size:20px;font-weight:950;box-shadow:0 4px 0 #0b1d31;touch-action:manipulation}
-.balance-key:active{transform:translateY(2px);box-shadow:0 2px 0 #0b1d31}
-.balance-key.action{font-size:13px;background:linear-gradient(145deg,#344d6d,#203650)}
-.balance-key.confirm{grid-column:1/-1;min-height:53px;background:linear-gradient(100deg,var(--cyan),#8daaff);border:0;color:#091629;font-size:14px}
-.balance-key:disabled{opacity:.45;box-shadow:none;transform:none}
-.balance-tip{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin:12px 3px 0}
-@media(max-width:390px){.balance-row{grid-template-columns:22px minmax(0,1fr) 15px 58px;gap:3px;padding:8px 0}.balance-animal{width:56px}.balance-animal img{width:45px;height:45px}.balance-weight{font-size:20px}.balance-answers{gap:7px}.balance-option{font-size:14px}}
 \n@media(max-width:390px){.app{padding-left:9px;padding-right:9px}.grid-wrap{padding:5px}.game-grid{gap:1px}.cell{border-radius:0;background:transparent;border:0}.card{padding:13px}.phase-list{gap:5px}.phase-btn{min-height:39px}.match-board{gap:5px;padding:17px 5px}.match-digit{transform:scale(.9);margin:-4px}}
  .visual-image{display:flex;justify-content:center;align-items:center;margin:10px 0;padding:8px;background:#0b1729;border:1px solid #2c4668;border-radius:16px;overflow:hidden}.visual-image svg{display:block;width:100%;max-width:420px;height:auto;border-radius:12px}.visual-image text{user-select:none}
 
-.balance-scene{padding:6px;background:#f4f7fb;border:1px solid #c5d4e5;border-radius:16px;overflow:hidden}.balance-puzzle-image{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:11px}
 
 /* Redesign visual: interface de jogo mobile */
 html{background:#071426}
@@ -147,16 +113,6 @@ body{background:linear-gradient(180deg,#eaf2fb 0%,#f5f7fb 38%,#eef3f8 100%);colo
 .match-seg.selected{outline-color:#d99a2b;box-shadow:0 0 10px #d99a2b55}
 .match-seg:focus{outline-color:#4b88b8}
 .visual-image{background:#fff;border:1px solid #dce5ef}
-.balance-animals{background:#f0f5fa;border-color:#d6e2ee}
-.balance-animal-chip>span{color:#38516e}
-.balance-answer-display{background:#f7f9fc;border-color:#cbd8e6;color:#1c3551}
-.balance-answer-value.empty{color:#8a9aae}
-.balance-answer-unit{color:#647b94}
-.balance-key{background:linear-gradient(145deg,#eaf1f8,#dce8f4);border-color:#c7d7e7;color:#244563;box-shadow:0 3px 0 #c7d5e3}
-.balance-key:active{box-shadow:0 1px 0 #c7d5e3}
-.balance-key.action{background:linear-gradient(145deg,#edf2f8,#e1eaf3);color:#425c78}
-.balance-key.confirm{background:linear-gradient(100deg,#bcecf1,#cbd9ff);color:#173c5c}
-.balance-tip{color:#718198}
 @media(max-width:390px){.card{background:#fff}}
 
 
@@ -194,11 +150,6 @@ body{background:linear-gradient(180deg,#eaf2fb 0%,#f5f7fb 38%,#eef3f8 100%);colo
 
 
 /* Ajustes de teste: teclado compacto, desenhos em preto e encaixe de peças poligonais */
-.balance-keypad{gap:5px;margin-top:7px}
-.balance-key{min-height:37px;padding:5px 4px;font-size:17px;border-radius:10px;box-shadow:0 2px 0 #c7d5e3}
-.balance-key.confirm{min-height:41px;font-size:13px}
-.balance-answer-display{min-height:48px;padding:9px 12px;margin-top:8px}
-.balance-question{margin:9px 0 7px;padding:10px;font-size:15px}
 .eg-board{position:relative;width:min(100%,390px);aspect-ratio:1;margin:10px auto;border:10px solid #956334;border-radius:8px;background-color:#c99760;background-image:repeating-linear-gradient(8deg,transparent 0 13px,#8a572b18 13px 15px,transparent 15px 29px),linear-gradient(135deg,#e0b47c,#b9824d 55%,#d2a16a);box-shadow:inset 0 0 0 2px #f1d5ad,inset 0 0 18px #70431f66,0 5px 14px #65401e2b;touch-action:none;overflow:visible}
 .eg-tray{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;min-height:90px;padding:12px;background:#f2e6d5;border:1px solid #d7b88e;border-radius:12px}
 .eg-piece{display:block;position:absolute;padding:0;margin:0;border:0;background:transparent;touch-action:none;user-select:none;cursor:grab;z-index:3;overflow:visible}
@@ -220,7 +171,6 @@ body{background:linear-gradient(180deg,#eaf2fb 0%,#f5f7fb 38%,#eef3f8 100%);colo
 .eg-playfield .eg-status{width:100%;text-align:center}
 @media(max-width:380px){.eg-playfield .eg-board{width:min(66%,260px)!important}.eg-playfield .eg-tray{gap:2px!important}}
 
-\n/* Conte as Figuras — teclado numérico na própria tela */\n.count-shapes-art{display:flex;align-items:center;justify-content:center;width:100%;margin:12px auto;padding:10px;background:linear-gradient(145deg,#fbfdff,#edf3fa);border:1px solid #dce5ef;border-radius:16px;overflow:hidden}.count-shapes-art svg{display:block;width:100%;max-width:430px;height:auto}.count-shapes-label{display:block;margin:14px 0 7px;text-align:center;font-size:13px;font-weight:850;color:#38516e}.count-shapes-input{display:block;width:100%;min-height:52px;border:1px solid #cbd8e6;border-radius:13px;background:#fff;color:#1d3552;font-size:22px;font-weight:900;text-align:center;padding:10px}.shape-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}.shape-keypad button{min-height:48px;border:1px solid #cbd8e6;border-radius:12px;background:linear-gradient(180deg,#fff,#eaf1f8);color:#24415f;font-size:20px;font-weight:900;box-shadow:0 2px 0 #cbd8e6}.shape-keypad button:active{transform:scale(.96);background:#d9eafa}\n
 
 .tower-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px 5px;background:#f4f8fc;border:1px solid #d8e3ee;border-radius:16px;min-height:220px}
 .tower-peg{border:1px solid #cbd9e7;border-radius:12px;background:linear-gradient(#fff,#edf3f9);min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:10px 3px 8px;position:relative;min-height:190px}
@@ -229,36 +179,6 @@ body{background:linear-gradient(180deg,#eaf2fb 0%,#f5f7fb 38%,#eef3f8 100%);colo
 .tower-pile{position:absolute;bottom:0;width:100%;display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
 .tower-disk{height:15px;border-radius:8px;background:linear-gradient(90deg,#4d78bd,#8db8ed,#4169a8);border:1px solid #345b93;color:white;font-size:9px;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 3px #1b3e6333}
 .tower-label{font-size:10px;font-weight:900;color:#526a84;margin-top:7px}
-.jug-scene{padding:12px 9px 10px;border-radius:20px;background:linear-gradient(160deg,#dff4ff,#b7d9f1);border:1px solid #8db9d9;margin:14px 0;box-shadow:inset 0 2px 0 #ffffffaa}
-.jug-station{display:flex;align-items:center;justify-content:center;gap:8px;max-width:220px;margin:0 auto 10px;padding:10px 13px;border-radius:14px;background:linear-gradient(145deg,#fff,#e9f6ff);border:1px solid #8eb9d5;box-shadow:0 3px 0 #6e9bb8;color:#245777;font-size:12px;font-weight:1000;cursor:pointer;touch-action:none}
-.jug-station span{font-size:10px;letter-spacing:.5px}
-.jug-drain{margin:10px auto 0;background:linear-gradient(145deg,#dce8f0,#aabfce);border-color:#7f9caf;color:#38566c}
-.jug-name{font-size:11px;font-weight:1000;letter-spacing:1px;color:#315c7a;margin-top:5px}
-.jug-card{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.jug-card.selected{outline:3px solid #ffca55;box-shadow:0 0 0 5px #ffca5544,0 7px 14px #315b7b33;transform:translateY(-2px)}
-.jug-card.dragging{opacity:.72;transform:scale(.97)}
-.jug-station.drop-ready,.jug-card.drop-ready{outline:3px dashed #2497c9;outline-offset:3px}
-.jug-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;padding:14px 9px;border-radius:20px;background:linear-gradient(145deg,#dff4ff,#b8dcf4 55%,#a5cbe8);border:1px solid #8db9d9;box-shadow:inset 0 2px 0 #ffffffaa,0 7px 16px #315b7b22;position:relative;overflow:hidden}
-.jug-row:before{content:"";position:absolute;left:0;right:0;bottom:0;height:27px;background:repeating-linear-gradient(90deg,#7eb5d8 0 24px,#8dc4e3 24px 48px);opacity:.32}
-.jug-card{position:relative;z-index:1;padding:12px 7px 10px;border:1px solid #a9c5dc;border-radius:17px;background:linear-gradient(160deg,#ffffffed,#eaf4fcf2);text-align:center;box-shadow:0 5px 10px #315b7b22}
-.jug-card:before{content:"";display:block;width:42px;height:7px;margin:0 auto 8px;border-radius:8px;background:linear-gradient(90deg,#d4e5f1,#fff,#b9d2e4);box-shadow:0 2px 3px #49698433}
-.jug-vessel{height:158px;width:100px;margin:0 auto 10px;border:0;border-radius:0;position:relative;overflow:visible;background:transparent;box-shadow:none}
-.jug-bucket-art{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;filter:drop-shadow(0 4px 3px #345a7833);pointer-events:none}
-.jug-vessel .jug-water{left:15%;right:15%;bottom:9%;clip-path:polygon(5% 0,95% 0,80% 100%,20% 100%);border-radius:0 0 12px 12px;z-index:1}
-.jug-vessel .jug-water:before{top:-5px}
-.jug-vessel .jug-water{padding-top:16px}
-.jug-vessel:before{content:"";position:absolute;right:-16px;top:18px;width:15px;height:91px;border:5px solid #718fa8;border-left:0;border-radius:0 13px 13px 0;z-index:-1}
-.jug-vessel:after{content:"";position:absolute;left:7px;top:12px;bottom:10px;width:5px;border-radius:5px;background:#fff9;pointer-events:none}
-.jug-water{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,#8ce5fa 0%,#36b4e4 24%,#1682c0 100%);height:0%;transition:height .55s cubic-bezier(.2,.75,.25,1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:1000;text-shadow:0 1px 3px #07527d;overflow:hidden;border-radius:0 0 13px 13px}
-.jug-water:before{content:"";position:absolute;left:-15%;right:-15%;top:-5px;height:12px;border-radius:50%;background:#b7f2ff;opacity:.85;animation:jugWave 2.2s ease-in-out infinite alternate}
-@keyframes jugWave{from{transform:translateX(-7%) scaleY(.8)}to{transform:translateX(7%) scaleY(1.15)}}
-.jug-amount{font-size:14px;font-weight:1000;color:#244d70;margin:0 0 9px}
-.jug-actions{display:grid;grid-template-columns:1fr;gap:6px}.jug-actions button{padding:9px 3px;font-size:10px;letter-spacing:.2px;border-radius:10px;box-shadow:0 2px 0 #132a4433}
-.jug-actions button:active{transform:translateY(2px);box-shadow:none}
-.jug-actions button:first-child{background:linear-gradient(110deg,#2c9bda,#54c6eb);color:white;border:0}
-.jug-actions button:nth-child(2){background:linear-gradient(110deg,#647d94,#8ca6bb);color:white;border:0}
-.jug-actions button:nth-child(3){background:linear-gradient(110deg,#236b9e,#3c9ccc);color:white;border:0}
-@media(max-width:360px){.jug-row{gap:7px;padding:10px 5px}.jug-vessel{width:76px;height:145px}.jug-actions button{font-size:9px}}
 
 /* Famílias agrupadas e desafio dos copos */
 .cup-board{width:100%;max-width:430px;margin:12px auto;padding:10px;border:1px solid #d7e2ed;border-radius:16px;background:linear-gradient(145deg,#f8fcff,#eaf2f9);overflow:hidden}
@@ -280,7 +200,6 @@ button.coin-cell.selected{outline:3px solid #2f83b7;outline-offset:1px;z-index:1
 .coin-moves{text-align:center;margin:8px 0;padding:9px;border-radius:11px;background:#edf4fa;color:#385675;font-size:12px;font-weight:900}
 @media(max-width:360px){.coin-layout{grid-template-columns:1fr 1.1fr;gap:6px}.coin-panel{padding:6px 4px}.coin-grid{gap:2px}}
 
-/* Conte as Figuras — novas fases de linhas arrastáveis */
 .move-lines-board{width:100%;max-width:480px;margin:12px auto;padding:8px;background:linear-gradient(145deg,#fbfdff,#edf3fa);border:1px solid #dce5ef;border-radius:16px;touch-action:none;user-select:none;overflow:hidden}
 .move-lines-board svg{display:block;width:100%;height:auto;touch-action:none;overflow:visible}
 .move-lines-board .movable-hit{pointer-events:stroke;touch-action:none}
