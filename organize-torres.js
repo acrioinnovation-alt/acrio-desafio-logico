@@ -44,6 +44,55 @@ style.textContent += `
 .tower-label{color:#684322!important;font-size:10px!important;letter-spacing:1.3px!important;text-shadow:0 1px #fff8!important}
 @media(max-width:390px){.tower-board{min-height:280px!important;padding-left:3px!important;padding-right:3px!important}.tower-peg{min-height:245px!important}.tower-rod{height:174px!important}.tower-pile{height:154px!important}.tower-disk{flex-basis:19px!important;height:19px!important}.tower-label{font-size:9px!important}}
 `;
+
+style.textContent += `
+/* Torre de Hanói — acabamento físico inspirado na referência de madeira */
+.tower-board{
+ min-height:326px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:4px!important;padding:12px 5px 18px!important;overflow:hidden!important;
+ border:1px solid #b88b5c!important;border-radius:19px!important;
+ background:linear-gradient(160deg,#fffaf0 0%,#f5e6cf 100%)!important;
+ box-shadow:inset 0 2px 0 #fff,0 8px 18px #76502b1c!important
+}
+.tower-board:before{opacity:.10!important;background:repeating-linear-gradient(7deg,transparent 0 17px,#9a6a3c 18px,#fff0 20px,transparent 34px)!important}
+.tower-base{
+ left:4%!important;right:4%!important;bottom:13px!important;height:20px!important;
+ border:1px solid #9c693c!important;border-radius:5px!important;
+ background:repeating-linear-gradient(0deg,transparent 0 5px,#8c592d20 5px 6px),linear-gradient(180deg,#f1d4a6 0%,#d6a56d 42%,#a66d3c 100%)!important;
+ box-shadow:0 6px 8px #57371f44,inset 0 2px 2px #fff9,inset 0 -2px 2px #704323!important
+}
+.tower-peg{min-height:286px!important;padding:0 1px 29px!important}
+.tower-rod{
+ bottom:43px!important;width:13px!important;height:207px!important;
+ background:linear-gradient(90deg,#87542e 0%,#bd8b58 23%,#f3d8ad 48%,#b47c49 75%,#754522 100%)!important;
+ box-shadow:2px 2px 4px #4d2f1b66,inset 1px 0 2px #fff9!important
+}
+.tower-rod:before{width:19px!important;height:9px!important;left:-3px!important;top:-5px!important;background:linear-gradient(180deg,#f7dfb8,#9b673b)!important}
+.tower-pile{bottom:43px!important;height:183px!important;gap:1px!important}
+.tower-disk{
+ flex:0 0 21px!important;height:21px!important;max-width:96%!important;
+ border:1px solid #996333!important;border-radius:8px 8px 5px 5px!important;
+ background:repeating-linear-gradient(0deg,transparent 0 4px,#8a55251c 4px 5px),linear-gradient(180deg,#f8dfb4 0%,#e4bb85 24%,#c58c53 72%,#986033 100%)!important;
+ box-shadow:0 3px 4px #57351f55,inset 0 2px 2px #fff9,inset 0 -2px 2px #70431f88!important
+}
+.tower-disk:before{left:7px!important;right:7px!important;top:3px!important;height:3px!important;background:#fff9!important}
+.tower-disk:after{
+ width:13px!important;height:8px!important;top:4px!important;
+ background:linear-gradient(180deg,#59381f,#a87847)!important;
+ box-shadow:inset 0 2px 2px #321d11aa,0 1px 0 #f4d3a0!important
+}
+.tower-disk.lifted{opacity:.25!important}
+.tower-label{bottom:5px!important;color:#684322!important;font-size:10px!important;letter-spacing:1.3px!important}
+.tower-peg.selected{outline:2px solid #c28b50!important;outline-offset:-4px!important;background:linear-gradient(180deg,#e9c99d55,transparent 78%)!important}
+.tower-peg.drop-target{background:#d9b27a33!important}
+@media(max-width:390px){
+ .tower-board{min-height:294px!important;padding-left:3px!important;padding-right:3px!important}
+ .tower-peg{min-height:255px!important}
+ .tower-rod{height:180px!important;bottom:41px!important}
+ .tower-pile{height:158px!important;bottom:41px!important}
+ .tower-disk{flex-basis:19px!important;height:19px!important}
+}
+`;
 if(!document.getElementById(style.id))document.head.appendChild(style);
 function readDone(){try{return JSON.parse(localStorage.getItem("tower_done")||"[]")}catch(e){return[]}}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
