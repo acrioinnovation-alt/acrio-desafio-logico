@@ -289,6 +289,78 @@ button.coin-cell.selected{outline:3px solid #2f83b7;outline-offset:1px;z-index:1
 .move-lines-board .movable-visible{pointer-events:none}
 </style>
 <link rel="stylesheet" href="memoria.css">
+<style id="hanoi-wood-v2">
+/* Visual físico da Torre de Hanói — versão 2 */
+#towerGame .card{overflow:visible}
+#towerGame .tower-board{
+ position:relative!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:end!important;gap:0!important;min-height:350px!important;padding:12px 4px 22px!important;
+ overflow:hidden!important;border:1px solid #a87543!important;border-radius:18px!important;
+ background:linear-gradient(180deg,#fffdf8 0%,#f8f0e4 76%,#ead7bd 100%)!important;
+ box-shadow:inset 0 2px 0 #fff,0 7px 18px #5d3a201f!important
+}
+#towerGame .tower-board:before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;opacity:.16!important;
+ background:repeating-linear-gradient(3deg,transparent 0 22px,#a8784b 23px,#fff0 25px,transparent 42px)!important
+}
+#towerGame .tower-base{
+ z-index:4!important;left:3%!important;right:3%!important;bottom:13px!important;height:24px!important;
+ border:1px solid #8d592e!important;border-radius:4px!important;
+ background:repeating-linear-gradient(0deg,#ffffff08 0 4px,#70451b24 5px 6px),linear-gradient(180deg,#f5d9ad 0%,#d6a36a 43%,#a66c39 82%,#855027 100%)!important;
+ box-shadow:0 7px 9px #57371f55,inset 0 2px 3px #fff9,inset 0 -3px 3px #71431e!important
+}
+#towerGame .tower-peg{
+ z-index:2!important;min-height:300px!important;padding:0 0 36px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;outline:0!important;
+ box-shadow:none!important;transform:none!important;transition:none!important
+}
+#towerGame .tower-peg.selected{background:transparent!important;outline:0!important}
+#towerGame .tower-rod{
+ z-index:2!important;left:calc(50% - 8px)!important;bottom:48px!important;width:16px!important;height:225px!important;
+ border-radius:9px 9px 3px 3px!important;
+ background:linear-gradient(90deg,#75451f 0%,#b77c43 18%,#f4d8a9 43%,#d5a16a 62%,#80502a 100%)!important;
+ box-shadow:3px 2px 5px #4b2b175e,inset 2px 0 3px #fff9,inset -2px 0 3px #57351e!important
+}
+#towerGame .tower-rod:before{
+ content:""!important;position:absolute!important;top:-7px!important;left:-4px!important;width:24px!important;height:12px!important;
+ border-radius:50%!important;background:linear-gradient(180deg,#f8e2bd,#b47b45 70%,#75451f)!important;
+ box-shadow:0 2px 3px #54331e77!important
+}
+#towerGame .tower-pile{
+ z-index:3!important;left:0!important;right:0!important;bottom:48px!important;height:205px!important;width:100%!important;
+ display:flex!important;flex-direction:column-reverse!important;align-items:center!important;justify-content:flex-start!important;gap:1px!important
+}
+#towerGame .tower-disk{
+ position:relative!important;box-sizing:border-box!important;flex:0 0 23px!important;height:23px!important;min-height:23px!important;
+ max-width:96%!important;padding:0!important;border:1px solid #8b572d!important;border-radius:10px 10px 6px 6px!important;
+ background:repeating-linear-gradient(0deg,transparent 0 5px,#75451d22 5px 6px),linear-gradient(180deg,#ffedc9 0%,#e8c28f 24%,#c58b52 70%,#98602f 100%)!important;
+ box-shadow:0 3px 4px #4d2e1c66,inset 0 2px 2px #fff,inset 0 -3px 3px #71431e99!important;
+ transform:none!important;transition:opacity .12s ease!important;animation:none!important;filter:none!important
+}
+#towerGame .tower-disk:before{
+ content:""!important;position:absolute!important;left:8px!important;right:8px!important;top:3px!important;height:3px!important;
+ border-radius:50%!important;background:#fff9!important;box-shadow:0 1px 2px #8c5a2b55!important
+}
+#towerGame .tower-disk:after{
+ content:""!important;position:absolute!important;left:50%!important;top:5px!important;width:14px!important;height:8px!important;
+ transform:translateX(-50%)!important;border-radius:50%!important;
+ background:linear-gradient(180deg,#5e391d,#b07a45)!important;box-shadow:inset 0 2px 3px #321d11aa,0 1px 0 #fff0!important
+}
+#towerGame .tower-disk.lifted{opacity:.3!important;transform:none!important}
+#towerGame .tower-drag-ghost{transform:none!important;filter:drop-shadow(0 8px 5px #39231366)!important}
+#towerGame .tower-label{
+ z-index:5!important;bottom:1px!important;color:#704522!important;font-size:10px!important;font-weight:900!important;
+ letter-spacing:1.2px!important;text-shadow:0 1px #fff9!important
+}
+#towerGame .tower-peg.selected .tower-label{color:#704522!important}
+@media(max-width:390px){
+ #towerGame .tower-board{min-height:315px!important;padding-left:2px!important;padding-right:2px!important}
+ #towerGame .tower-peg{min-height:270px!important}
+ #towerGame .tower-rod{height:198px!important;bottom:45px!important}
+ #towerGame .tower-pile{height:180px!important;bottom:45px!important}
+ #towerGame .tower-disk{flex-basis:21px!important;height:21px!important;min-height:21px!important}
+}
+</style>
 </head>
 <body><main class="app">
 <header class="top"><div class="brand">ACRIO GAMES</div><div class="pill" id="levelPill">MENU PRINCIPAL</div></header>
